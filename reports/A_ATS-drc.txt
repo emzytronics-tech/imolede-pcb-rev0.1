@@ -1,5 +1,5 @@
 ** Drc report for A_ATS.kicad_pcb **
-** Created on 2026-12-31T17:40:02+0100 **
+** Created on 2026-12-31T18:10:28+0100 **
 
 ** Found 6 DRC violations **
 [lib_footprint_mismatch]: Footprint 'CP_Radial_D6.3mm_P2.50mm' does not match copy in library 'Capacitor_THT'.

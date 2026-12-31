@@ -1,7 +1,7 @@
 ** Drc report for B_Power.kicad_pcb **
-** Created on 2026-12-31T17:40:25+0100 **
+** Created on 2026-12-31T18:18:47+0100 **
 
-** Found 8 DRC violations **
+** Found 7 DRC violations **
 [lib_footprint_mismatch]: Footprint 'SOT-23' does not match copy in library 'Package_TO_SOT_SMD'.
     Local override; warning
     @(43.0000 mm, 50.0000 mm): Footprint D4
@@ -20,10 +20,6 @@
 [lib_footprint_mismatch]: Footprint 'TO-220-3_Vertical' does not match copy in library 'Package_TO_SOT_THT'.
     Local override; warning
     @(36.0000 mm, 20.0000 mm): Footprint Q1
-[starved_thermal]: Thermal relief connection to zone incomplete (layer F.Cu; zone min spoke count 2; actual 1)
-    Local override; error
-    @(0.5000 mm, 0.5000 mm): Zone [GND] on F.Cu, priority 0
-    @(53.8000 mm, 50.0000 mm): Pad 3 [GND] of U2 on F.Cu
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; warning
     @(12.0800 mm, 22.5400 mm): Reference field of J1

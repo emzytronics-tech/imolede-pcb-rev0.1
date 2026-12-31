@@ -22,7 +22,7 @@ Each board directory includes the KiCad PCB and schematic, BOM, layout preview, 
 | Board | KiCad PCB | Schematic PDF | BOM | Gerber ZIP | Layout preview |
 |---|---|---|---|---|---|
 | A - ATS sense/control | [PCB](A_ATS/A_ATS.kicad_pcb) | [PDF](A_ATS/A_ATS_schematic.pdf) | [CSV](A_ATS/A_ATS_BOM.csv) | [ZIP](A_ATS/A_ATS_gerbers.zip) | [PNG](A_ATS/A_ATS_layout.png) |
-| B - Battery power | [PCB](B_Power/B_Power.kicad_pcb) | [PDF](B_Power/B_Power_schematic.pdf) | [CSV](B_Power/B_Power_BOM.csv) | [ZIP](B_Power/B_Power_gerbers.zip) | [PNG](B_Power/B_Power_layout.png) |
+| B - Battery power | [PCB](B_Power/B_Power.kicad_pcb) | [PDF](B_Power/B_Power_schematic.pdf) | [CSV](B_Power/B_Power_BOM.csv) | [Updated ZIP](B_Power/B_Power_gerbers_rev0.1-fixed.zip) | [PNG](B_Power/B_Power_layout.png) |
 | C - AC channel (make four) | [PCB](C_Channel/C_Channel.kicad_pcb) | [PDF](C_Channel/C_Channel_schematic.pdf) | [CSV](C_Channel/C_Channel_BOM.csv) | [ZIP](C_Channel/C_Channel_gerbers.zip) | [PNG](C_Channel/C_Channel_layout.png) |
 | D - Controller | [PCB](D_Controller/D_Controller.kicad_pcb) | [PDF](D_Controller/D_Controller_schematic.pdf) | [CSV](D_Controller/D_Controller_BOM.csv) | [ZIP](D_Controller/D_Controller_gerbers.zip) | [PNG](D_Controller/D_Controller_layout.png) |
 
@@ -99,23 +99,23 @@ The battery voltage conversion in the project notes is `ADS1015 AIN0 volts x 21`
 
 Reports were generated with KiCad CLI 9.0.4 on 2026-12-31 using all DRC and ERC severities. DRC included schematic-parity checks.
 
-| Board | DRC findings | Schematic parity findings | Unconnected PCB pads | ERC errors |
-|---|---:|---:|---:|---:|
-| A - ATS sense/control | 6 | 6 | 0 | 2 |
-| B - Battery power | 8 | 8 | 0 | 3 |
-| C - AC channel | 17 | 7 | 0 | 1 |
-| D - Controller | 6 | 19 | 0 | 1 |
+| Board | DRC findings | DRC errors | Schematic parity findings | Unconnected PCB pads | ERC errors |
+|---|---:|---:|---:|---:|---:|
+| A - ATS sense/control | 6 | 0 | 6 | 0 | 0 |
+| B - Battery power | 7 | 0 | 8 | 0 | 0 |
+| C - AC channel | 17 | 0 | 7 | 0 | 0 |
+| D - Controller | 6 | 0 | 19 | 0 | 0 |
 
 Full reports: [A DRC](reports/A_ATS-drc.txt) / [A ERC](reports/A_ATS-erc.txt), [B DRC](reports/B_Power-drc.txt) / [B ERC](reports/B_Power-erc.txt), [C DRC](reports/C_Channel-drc.txt) / [C ERC](reports/C_Channel-erc.txt), [D DRC](reports/D_Controller-drc.txt) / [D ERC](reports/D_Controller-erc.txt).
 
-Items to resolve or explicitly review before fabrication:
+Review notes after the error fixes:
 
-1. **Board B DRC error:** the GND zone has only one thermal spoke at ADS1015 U2 pad 3, below the configured minimum of two.
-2. **Silkscreen:** Board B has a J1/F1 overlap; Board C has six silkscreen-to-edge findings around U2/U3; Board D has two silkscreen-to-edge findings at USB connector J1.
-3. **ERC power-drive errors:** the reports flag undriven power input pins on Board A's HLK module, Board B's regulator and ADS1015, Board C's HLK module, and Board D's ESP32-S3 3.3 V input. Review each source and add power flags only where they accurately represent the circuit.
-4. **Schematic parity and local library differences:** parity findings include no-connect pads and the four mechanical mounting holes on each PCB. Local symbol/footprint overrides also differ from the installed KiCad libraries; Board C's HLW8032 symbol refers to a `custom` library that is not configured in the current project. Verify intended no-connects, pin mappings, and actual part footprints, then rerun ERC and DRC.
+1. **Board B ground connection:** the ADS1015 U2 pad 3 connection is set to solid and the copper zones were refilled. The updated fabrication package is [B_Power_gerbers_rev0.1-fixed.zip](B_Power/B_Power_gerbers_rev0.1-fixed.zip). The previous Gerber ZIP is retained unchanged.
+2. **Silkscreen warnings remain:** Board B has a J1/F1 overlap; Board C has six silkscreen-to-edge findings around U2/U3; Board D has two silkscreen-to-edge findings at USB connector J1. These are warnings, not KiCad DRC errors.
+3. **ERC power-drive errors are resolved:** power-source flags are attached to the externally supplied nets on Boards A-D. Remaining ERC messages are symbol-library mismatch warnings; Board C's HLW8032 symbol also refers to an unavailable `custom` library.
+4. **Schematic parity and local library differences:** parity findings include no-connect pads and the four mechanical mounting holes on each PCB. Local symbol/footprint overrides differ from the installed KiCad libraries. Verify intended no-connects, pin mappings, and actual part footprints.
 
-The reports found no unconnected PCB pads, but that does not clear the ERC errors, the Board B thermal issue, or the unresolved parity findings. These checks do not verify component authenticity, electrical ratings, manufacturing tolerances, mains isolation compliance, firmware behavior, or operation under load. No boards were fabricated or electrically tested as part of this review.
+KiCad now reports zero DRC errors, zero ERC errors, and no unconnected PCB pads. Warning-level library, silkscreen, and schematic-parity findings remain. These checks do not verify component authenticity, electrical ratings, manufacturing tolerances, mains isolation compliance, firmware behavior, or operation under load. No boards were fabricated or electrically tested as part of this review.
 
 ## Bring-up status
 
