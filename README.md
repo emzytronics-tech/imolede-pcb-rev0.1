@@ -1,6 +1,6 @@
 # Project Imolede PCB - Rev 0.1
 
-Project Imolede is a four-board, four-channel controller design. This portfolio repository contains the KiCad source projects, schematics, BOMs, layout previews, fabrication exports, design-generation scripts, and KiCad check reports. Firmware is not included.
+Project Imolede is a four-board, four-channel controller design. This repository contains the KiCad source projects, schematics, BOMs, layout previews, fabrication exports, design-generation scripts, and KiCad check reports. Firmware is not included.
 
 > **Prototype status:** Boards A and C contain 230 V AC circuitry. Have the design, component choices, isolation, enclosure, and test procedure reviewed by a competent electrical professional before fabrication or energization.
 
