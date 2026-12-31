@@ -1,0 +1,88 @@
+** Drc report for C_Channel.kicad_pcb **
+** Created on 2026-12-31T17:40:38+0100 **
+
+** Found 17 DRC violations **
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(98.3000 mm, 24.8000 mm): Segment on Edge.Cuts
+    @(99.0800 mm, 24.6700 mm): Reference field of U3
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(99.8000 mm, 24.8000 mm): Segment on Edge.Cuts
+    @(95.8450 mm, 30.8700 mm): Segment of U3 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(99.8000 mm, 24.8000 mm): Segment on Edge.Cuts
+    @(99.0800 mm, 25.6700 mm): Arc of U3 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(98.3000 mm, 16.8000 mm): Segment on Edge.Cuts
+    @(99.0800 mm, 9.6700 mm): Reference field of U2
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(98.3000 mm, 16.8000 mm): Segment on Edge.Cuts
+    @(95.8450 mm, 15.8700 mm): Segment of U2 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(98.3000 mm, 16.8000 mm): Segment on Edge.Cuts
+    @(99.0800 mm, 10.6700 mm): Arc of U2 on F.Silkscreen
+[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal' does not match copy in library 'Resistor_THT'.
+    Local override; warning
+    @(30.0000 mm, 40.0000 mm): Footprint R1
+[lib_footprint_mismatch]: Footprint 'DIP-4_W10.16mm' does not match copy in library 'Package_DIP'.
+    Local override; warning
+    @(94.0000 mm, 27.0000 mm): Footprint U3
+[lib_footprint_mismatch]: Footprint 'D_DO-41_SOD81_P10.16mm_Horizontal' does not match copy in library 'Diode_THT'.
+    Local override; warning
+    @(112.0000 mm, 92.0000 mm): Footprint D1
+[lib_footprint_mismatch]: Footprint 'DIP-4_W10.16mm' does not match copy in library 'Package_DIP'.
+    Local override; warning
+    @(94.0000 mm, 12.0000 mm): Footprint U2
+[lib_footprint_mismatch]: Footprint 'Converter_ACDC_Hi-Link_HLK-PMxx' does not match copy in library 'Converter_ACDC'.
+    Local override; warning
+    @(42.0000 mm, 20.0000 mm): Footprint PS1
+[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal' does not match copy in library 'Resistor_THT'.
+    Local override; warning
+    @(59.0000 mm, 64.0000 mm): Footprint R7
+[lib_footprint_mismatch]: Footprint 'SOIC-8_3.9x4.9mm_P1.27mm' does not match copy in library 'Package_SO'.
+    Local override; warning
+    @(52.0000 mm, 53.0000 mm): Footprint U1
+[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal' does not match copy in library 'Resistor_THT'.
+    Local override; warning
+    @(73.0000 mm, 64.0000 mm): Footprint R6
+[lib_footprint_mismatch]: Footprint 'SOT-23' does not match copy in library 'Package_TO_SOT_SMD'.
+    Local override; warning
+    @(114.0000 mm, 70.0000 mm): Footprint Q1
+[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal' does not match copy in library 'Resistor_THT'.
+    Local override; warning
+    @(59.0000 mm, 70.0000 mm): Footprint R5
+[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal' does not match copy in library 'Resistor_THT'.
+    Local override; warning
+    @(73.0000 mm, 70.0000 mm): Footprint R4
+
+** Found 0 unconnected pads **
+
+** Found 7 Footprint errors **
+[net_conflict]: Pad missing net given by schematic (unconnected-(J1-Pin_2-Pad2)).
+    Local override; warning
+    @(7.0000 mm, 88.9200 mm): PTH pad 2 [<no net>] of J1
+[net_conflict]: Pad missing net given by schematic (unconnected-(J2-Pin_2-Pad2)).
+    Local override; warning
+    @(7.0000 mm, 60.9200 mm): PTH pad 2 [<no net>] of J2
+[net_conflict]: Pad missing net given by schematic (unconnected-(U1-RX-Pad8)).
+    Local override; warning
+    @(54.4750 mm, 51.0950 mm): Pad 8 [<no net>] of U1 on F.Cu
+[extra_footprint]: Extra footprint
+    Local override; warning
+    @(4.0000 mm, 35.0000 mm): Footprint H3
+[extra_footprint]: Extra footprint
+    Local override; warning
+    @(129.0000 mm, 4.0000 mm): Footprint H2
+[extra_footprint]: Extra footprint
+    Local override; warning
+    @(129.0000 mm, 97.0000 mm): Footprint H4
+[extra_footprint]: Extra footprint
+    Local override; warning
+    @(4.0000 mm, 4.0000 mm): Footprint H1
+
+** End of Report **

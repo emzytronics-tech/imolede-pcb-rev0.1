@@ -1,0 +1,35 @@
+ERC report (2026-12-31T17:40:05+0100, Encoding UTF8)
+
+***** Sheet /
+[lib_symbol_mismatch]: Symbol 'Varistor' doesn't match copy in library 'Device'
+    ; warning
+    @(127.00 mm, 58.42 mm): Symbol RV1 [Varistor]
+[lib_symbol_mismatch]: Symbol '1N4148W' doesn't match copy in library 'Diode'
+    ; warning
+    @(115.57 mm, 102.87 mm): Symbol D1 [1N4148W]
+[power_pin_not_driven]: Input Power pin not driven by any Output Power pins
+    ; error
+    @(162.56 mm, 55.88 mm): Symbol PS1 Pin 1 [AC/L, Power input, Line]
+[power_pin_not_driven]: Input Power pin not driven by any Output Power pins
+    ; error
+    @(162.56 mm, 60.96 mm): Symbol PS1 Pin 2 [AC/N, Power input, Line]
+[lib_symbol_mismatch]: Symbol 'HLK-10M12' doesn't match copy in library 'Converter_ACDC'
+    ; warning
+    @(172.72 mm, 58.42 mm): Symbol PS1 [HLK-10M12]
+[lib_symbol_mismatch]: Symbol 'IRLZ44N' doesn't match copy in library 'Transistor_FET'
+    ; warning
+    @(87.63 mm, 185.42 mm): Symbol Q1 [IRLZ44N]
+[lib_symbol_mismatch]: Symbol '1N4007' doesn't match copy in library 'Diode'
+    ; warning
+    @(127.00 mm, 184.15 mm): Symbol D2 [1N4007]
+[lib_symbol_mismatch]: Symbol 'LM393' doesn't match copy in library 'Comparator'
+    ; warning
+    @(226.06 mm, 102.87 mm): Symbol U1 [LM393]
+[lib_symbol_mismatch]: Symbol 'LM393' doesn't match copy in library 'Comparator'
+    ; warning
+    @(276.86 mm, 102.87 mm): Symbol U1 [LM393]
+[lib_symbol_mismatch]: Symbol 'LM393' doesn't match copy in library 'Comparator'
+    ; warning
+    @(320.04 mm, 106.68 mm): Symbol U1 [LM393]
+
+ ** ERC messages: 10  Errors 2  Warnings 8

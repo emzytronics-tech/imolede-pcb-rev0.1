@@ -1,0 +1,13 @@
+# KiCad local settings and transient lock files
+**/*.kicad_prl
+**/*.lck
+**/fp-info-cache
+**/_autosave-*.kicad_pcb
+**/~*.kicad_*
+
+# KiCad backup archives
+**/*-backups/
+
+# Python caches
+__pycache__/
+*.py[cod]

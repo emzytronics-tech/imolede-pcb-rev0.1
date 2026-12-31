@@ -1,0 +1,46 @@
+** Drc report for A_ATS.kicad_pcb **
+** Created on 2026-12-31T17:40:02+0100 **
+
+** Found 6 DRC violations **
+[lib_footprint_mismatch]: Footprint 'CP_Radial_D6.3mm_P2.50mm' does not match copy in library 'Capacitor_THT'.
+    Local override; warning
+    @(95.0000 mm, 37.0000 mm): Footprint C2
+[lib_footprint_mismatch]: Footprint 'TO-220-3_Vertical' does not match copy in library 'Package_TO_SOT_THT'.
+    Local override; warning
+    @(114.0000 mm, 48.0000 mm): Footprint Q1
+[lib_footprint_mismatch]: Footprint 'DIP-8_W7.62mm' does not match copy in library 'Package_DIP'.
+    Local override; warning
+    @(104.0000 mm, 28.0000 mm): Footprint U1
+[lib_footprint_mismatch]: Footprint 'CP_Radial_D10.0mm_P5.00mm' does not match copy in library 'Capacitor_THT'.
+    Local override; warning
+    @(99.0000 mm, 13.0000 mm): Footprint C1
+[lib_footprint_mismatch]: Footprint 'Converter_ACDC_Hi-Link_HLK-10Mxx' does not match copy in library 'Converter_ACDC'.
+    Local override; warning
+    @(45.0000 mm, 33.0000 mm): Footprint PS1
+[lib_footprint_mismatch]: Footprint 'D_DO-41_SOD81_P10.16mm_Horizontal' does not match copy in library 'Diode_THT'.
+    Local override; warning
+    @(123.0000 mm, 28.0000 mm): Footprint D2
+
+** Found 0 unconnected pads **
+
+** Found 6 Footprint errors **
+[net_conflict]: Pad missing net given by schematic (unconnected-(J1-Pin_2-Pad2)).
+    Local override; warning
+    @(7.0000 mm, 25.0800 mm): PTH pad 2 [<no net>] of J1
+[net_conflict]: Pad missing net given by schematic (unconnected-(U1-Pad7)).
+    Local override; warning
+    @(111.6200 mm, 30.5400 mm): PTH pad 7 [<no net>] of U1
+[extra_footprint]: Extra footprint
+    Local override; warning
+    @(4.0000 mm, 61.0000 mm): Footprint H3
+[extra_footprint]: Extra footprint
+    Local override; warning
+    @(136.0000 mm, 4.0000 mm): Footprint H2
+[extra_footprint]: Extra footprint
+    Local override; warning
+    @(4.0000 mm, 4.0000 mm): Footprint H1
+[extra_footprint]: Extra footprint
+    Local override; warning
+    @(136.0000 mm, 61.0000 mm): Footprint H4
+
+** End of Report **

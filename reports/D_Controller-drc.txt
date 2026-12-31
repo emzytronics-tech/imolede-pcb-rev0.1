@@ -1,0 +1,87 @@
+** Drc report for D_Controller.kicad_pcb **
+** Created on 2026-12-31T17:41:00+0100 **
+
+** Found 6 DRC violations **
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(132.0000 mm, 0.0000 mm): Segment on Edge.Cuts
+    @(124.7600 mm, 23.0900 mm): Segment of J1 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(132.0000 mm, 0.0000 mm): Segment on Edge.Cuts
+    @(133.1200 mm, 35.4100 mm): Segment of J1 on F.Silkscreen
+[lib_footprint_mismatch]: Footprint 'SOIC-16_3.9x9.9mm_P1.27mm' does not match copy in library 'Package_SO'.
+    Local override; warning
+    @(66.0000 mm, 55.0000 mm): Footprint U2
+[lib_footprint_mismatch]: Footprint 'PinHeader_1x08_P2.54mm_Vertical' does not match copy in library 'Connector_PinHeader_2.54mm'.
+    Local override; warning
+    @(123.0000 mm, 52.0000 mm): Footprint J4
+[lib_footprint_mismatch]: Footprint 'ESP32-S3-WROOM-1' does not match copy in library 'RF_Module'.
+    Local override; warning
+    @(66.0000 mm, 13.0000 mm): Footprint U1
+[lib_footprint_mismatch]: Footprint 'SOT-23-6' does not match copy in library 'Package_TO_SOT_SMD'.
+    Local override; warning
+    @(105.0000 mm, 29.0000 mm): Footprint U3
+
+** Found 0 unconnected pads **
+
+** Found 19 Footprint errors **
+[net_conflict]: Pad missing net given by schematic (unconnected-(U1-IO7-Pad7)).
+    Local override; warning
+    @(57.2500 mm, 15.3600 mm): Pad 7 [<no net>] of U1 on F.Cu
+[net_conflict]: Pad missing net given by schematic (unconnected-(U1-IO15-Pad8)).
+    Local override; warning
+    @(57.2500 mm, 16.6300 mm): Pad 8 [<no net>] of U1 on F.Cu
+[net_conflict]: Pad missing net given by schematic (unconnected-(U1-IO3-Pad15)).
+    Local override; warning
+    @(59.0150 mm, 25.5000 mm): Pad 15 [<no net>] of U1 on F.Cu
+[net_conflict]: Pad missing net given by schematic (unconnected-(U1-IO46-Pad16)).
+    Local override; warning
+    @(60.2850 mm, 25.5000 mm): Pad 16 [<no net>] of U1 on F.Cu
+[net_conflict]: Pad missing net given by schematic (unconnected-(U1-IO14-Pad22)).
+    Local override; warning
+    @(67.9050 mm, 25.5000 mm): Pad 22 [<no net>] of U1 on F.Cu
+[net_conflict]: Pad missing net given by schematic (unconnected-(U1-IO21-Pad23)).
+    Local override; warning
+    @(69.1750 mm, 25.5000 mm): Pad 23 [<no net>] of U1 on F.Cu
+[net_conflict]: Pad missing net given by schematic (unconnected-(U1-IO47-Pad24)).
+    Local override; warning
+    @(70.4450 mm, 25.5000 mm): Pad 24 [<no net>] of U1 on F.Cu
+[net_conflict]: Pad missing net given by schematic (unconnected-(U1-IO48-Pad25)).
+    Local override; warning
+    @(71.7150 mm, 25.5000 mm): Pad 25 [<no net>] of U1 on F.Cu
+[net_conflict]: Pad missing net given by schematic (unconnected-(U1-IO45-Pad26)).
+    Local override; warning
+    @(72.9850 mm, 25.5000 mm): Pad 26 [<no net>] of U1 on F.Cu
+[net_conflict]: Pad missing net given by schematic (unconnected-(U1-IO41-Pad34)).
+    Local override; warning
+    @(74.7500 mm, 15.3600 mm): Pad 34 [<no net>] of U1 on F.Cu
+[net_conflict]: Pad missing net given by schematic (unconnected-(U1-IO42-Pad35)).
+    Local override; warning
+    @(74.7500 mm, 14.0900 mm): Pad 35 [<no net>] of U1 on F.Cu
+[net_conflict]: Pad missing net given by schematic (unconnected-(U1-RXD0-Pad36)).
+    Local override; warning
+    @(74.7500 mm, 12.8200 mm): Pad 36 [<no net>] of U1 on F.Cu
+[net_conflict]: Pad missing net given by schematic (unconnected-(U1-TXD0-Pad37)).
+    Local override; warning
+    @(74.7500 mm, 11.5500 mm): Pad 37 [<no net>] of U1 on F.Cu
+[net_conflict]: Pad missing net given by schematic (unconnected-(U1-IO2-Pad38)).
+    Local override; warning
+    @(74.7500 mm, 10.2800 mm): Pad 38 [<no net>] of U1 on F.Cu
+[net_conflict]: Pad missing net given by schematic (unconnected-(U1-IO1-Pad39)).
+    Local override; warning
+    @(74.7500 mm, 9.0100 mm): Pad 39 [<no net>] of U1 on F.Cu
+[extra_footprint]: Extra footprint
+    Local override; warning
+    @(4.0000 mm, 4.0000 mm): Footprint H1
+[extra_footprint]: Extra footprint
+    Local override; warning
+    @(4.0000 mm, 86.0000 mm): Footprint H3
+[extra_footprint]: Extra footprint
+    Local override; warning
+    @(128.0000 mm, 86.0000 mm): Footprint H4
+[extra_footprint]: Extra footprint
+    Local override; warning
+    @(128.0000 mm, 4.0000 mm): Footprint H2
+
+** End of Report **

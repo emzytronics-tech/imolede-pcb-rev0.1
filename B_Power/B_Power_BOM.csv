@@ -1,0 +1,19 @@
+Refs,Qty per board,Value,Footprint
+J1,1,BATTERY 12V (+ -),TerminalBlock:TerminalBlock_bornier-2_P5.08mm
+F1,1,ATO 5A,Fuse:Fuseholder_Blade_ATO_Littelfuse_Pudenz_2_Pin
+Q1,1,IRF4905,Package_TO_SOT_THT:TO-220-3_Vertical
+R1,1,100k,Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder
+D1,1,15V,Diode_SMD:D_SOD-123
+D2,1,SMBJ18A,Diode_SMD:D_SMB
+C1,1,100uF 35V,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm
+U1,1,LM2576T-3.3,Package_TO_SOT_THT:TO-220-5_P3.4x3.7mm_StaggerOdd_Lead3.8mm_Vertical
+D3,1,SS54,Diode_SMD:D_SMC
+L1,1,100uH 2A,Inductor_THT:L_Radial_D12.0mm_P10.00mm_Neosid_SD12_style1
+C2,1,1000uF 16V,Capacitor_THT:CP_Radial_D10.0mm_P5.00mm
+R2,1,200k 1%,Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder
+R3,1,10k 1%,Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder
+C3 C4,2,100nF,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder
+D4,1,BAT54S,Package_TO_SOT_SMD:SOT-23
+U2,1,ADS1015IDGS,Package_SO:MSOP-10_3x3mm_P0.5mm
+R4 R5,2,4.7k,Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder
+J2,1,TO BOARD D,Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical

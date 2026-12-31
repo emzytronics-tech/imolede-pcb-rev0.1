@@ -1,0 +1,14 @@
+ERC report (2026-12-31T17:41:03+0100, Encoding UTF8)
+
+***** Sheet /
+[power_pin_not_driven]: Input Power pin not driven by any Output Power pins
+    ; error
+    @(63.50 mm, 54.61 mm): Symbol U1 Pin 2 [3V3, Power input, Line]
+[lib_symbol_mismatch]: Symbol 'ESP32-S3-WROOM-1' doesn't match copy in library 'RF_Module'
+    ; warning
+    @(63.50 mm, 82.55 mm): Symbol U1 [ESP32-S3-WROOM-1]
+[lib_symbol_mismatch]: Symbol 'USBLC6-2SC6' doesn't match copy in library 'Power_Protection'
+    ; warning
+    @(104.14 mm, 154.94 mm): Symbol U3 [USBLC6-2SC6]
+
+ ** ERC messages: 3  Errors 1  Warnings 2
