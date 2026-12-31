@@ -26,7 +26,7 @@ Each board directory includes the KiCad PCB and schematic, BOM, layout preview, 
 | C - AC channel (make four) | [PCB](C_Channel/C_Channel.kicad_pcb) | [PDF](C_Channel/C_Channel_schematic.pdf) | [CSV](C_Channel/C_Channel_BOM.csv) | [ZIP](C_Channel/C_Channel_gerbers.zip) | [PNG](C_Channel/C_Channel_layout.png) |
 | D - Controller | [PCB](D_Controller/D_Controller.kicad_pcb) | [PDF](D_Controller/D_Controller_schematic.pdf) | [CSV](D_Controller/D_Controller_BOM.csv) | [ZIP](D_Controller/D_Controller_gerbers.zip) | [PNG](D_Controller/D_Controller_layout.png) |
 
-The board project files are the rev 0.1 design source. [Deliverables.pdf](Deliverables.pdf) is included as project background; parts of it describe an earlier architecture and bring-up plan. In particular, the current Board A only senses mains and drives an **external** changeover relay. Use this README and the current KiCad schematics for the rev 0.1 interfaces.
+The board project files are the rev 0.1 design source. Board A senses mains and drives an **external** changeover relay. Use this README and the current KiCad schematics for the rev 0.1 interfaces.
 
 The [`source/`](source/) directory contains Python design-generation and checking scripts. The scripts refer to an `out/` working directory that is not included here, so they are not a standalone Windows rebuild workflow.
 
