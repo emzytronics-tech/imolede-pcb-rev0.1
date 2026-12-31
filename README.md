@@ -1,6 +1,6 @@
 # Project Imolede PCB - Rev 0.1
 
-Project Imolede is a four-board, four-channel controller design. This repository contains the KiCad source projects, schematics, BOMs, layout previews, fabrication exports, and KiCad check reports.
+Project Imolede is a four-board, four-channel controller design. This portfolio repository contains the KiCad source projects, schematics, BOMs, layout previews, fabrication exports, design-generation scripts, and KiCad check reports. Firmware is not included.
 
 > **Prototype status:** Rev 0.1 has not been built, powered, or safety validated. Boards A and C contain 230 V AC circuitry. Have the design, component choices, isolation, enclosure, and test procedure reviewed by a competent electrical professional before fabrication or energization.
 
@@ -22,7 +22,7 @@ Each board directory includes the KiCad PCB and schematic, BOM, layout preview, 
 | Board | KiCad PCB | Schematic PDF | BOM | Gerber ZIP | Layout preview |
 |---|---|---|---|---|---|
 | A - ATS sense/control | [PCB](A_ATS/A_ATS.kicad_pcb) | [PDF](A_ATS/A_ATS_schematic.pdf) | [CSV](A_ATS/A_ATS_BOM.csv) | [ZIP](A_ATS/A_ATS_gerbers.zip) | [PNG](A_ATS/A_ATS_layout.png) |
-| B - Battery power | [PCB](B_Power/B_Power.kicad_pcb) | [PDF](B_Power/B_Power_schematic.pdf) | [CSV](B_Power/B_Power_BOM.csv) | [Updated ZIP](B_Power/B_Power_gerbers_rev0.1-fixed.zip) | [PNG](B_Power/B_Power_layout.png) |
+| B - Battery power | [PCB](B_Power/B_Power.kicad_pcb) | [PDF](B_Power/B_Power_schematic.pdf) | [CSV](B_Power/B_Power_BOM.csv) | [ZIP](B_Power/B_Power_gerbers.zip) | [PNG](B_Power/B_Power_layout.png) |
 | C - AC channel (make four) | [PCB](C_Channel/C_Channel.kicad_pcb) | [PDF](C_Channel/C_Channel_schematic.pdf) | [CSV](C_Channel/C_Channel_BOM.csv) | [ZIP](C_Channel/C_Channel_gerbers.zip) | [PNG](C_Channel/C_Channel_layout.png) |
 | D - Controller | [PCB](D_Controller/D_Controller.kicad_pcb) | [PDF](D_Controller/D_Controller_schematic.pdf) | [CSV](D_Controller/D_Controller_BOM.csv) | [ZIP](D_Controller/D_Controller_gerbers.zip) | [PNG](D_Controller/D_Controller_layout.png) |
 
@@ -99,24 +99,34 @@ The battery voltage conversion in the project notes is `ADS1015 AIN0 volts x 21`
 
 Reports were generated with KiCad CLI 9.0.4 on 2026-12-31 using all DRC and ERC severities. DRC included schematic-parity checks.
 
-| Board | DRC findings | DRC errors | Schematic parity findings | Unconnected PCB pads | ERC errors |
-|---|---:|---:|---:|---:|---:|
-| A - ATS sense/control | 6 | 0 | 6 | 0 | 0 |
-| B - Battery power | 7 | 0 | 8 | 0 | 0 |
-| C - AC channel | 17 | 0 | 7 | 0 | 0 |
-| D - Controller | 6 | 0 | 19 | 0 | 0 |
+| Board | DRC warnings | DRC errors | Schematic-parity findings | Unconnected PCB pads | ERC warnings | ERC errors |
+|---|---:|---:|---:|---:|---:|---:|
+| A - ATS sense/control | 6 | 0 | 6 | 0 | 8 | 0 |
+| B - Battery power | 7 | 0 | 8 | 0 | 2 | 0 |
+| C - AC channel | 17 | 0 | 7 | 0 | 8 | 0 |
+| D - Controller | 6 | 0 | 19 | 0 | 2 | 0 |
 
 Full reports: [A DRC](reports/A_ATS-drc.txt) / [A ERC](reports/A_ATS-erc.txt), [B DRC](reports/B_Power-drc.txt) / [B ERC](reports/B_Power-erc.txt), [C DRC](reports/C_Channel-drc.txt) / [C ERC](reports/C_Channel-erc.txt), [D DRC](reports/D_Controller-drc.txt) / [D ERC](reports/D_Controller-erc.txt).
 
-Review notes after the error fixes:
+The reported parity findings have two known causes: no-connect pins in the schematic have no PCB net, and mounting-hole footprints H1-H4 are mechanical features that are not represented by schematic symbols. They do not indicate unrouted copper. Library mismatch messages mean the embedded symbol or footprint differs from the installed standard-library copy; compare the project copy to the exact purchased part before treating a mismatch as harmless.
 
-1. **Board B ground connection:** the ADS1015 U2 pad 3 connection is set to solid and the copper zones were refilled. The updated fabrication package is [B_Power_gerbers_rev0.1-fixed.zip](B_Power/B_Power_gerbers_rev0.1-fixed.zip). The previous Gerber ZIP is retained unchanged.
-2. **Silkscreen warnings remain:** Board B has a J1/F1 overlap; Board C has six silkscreen-to-edge findings around U2/U3; Board D has two silkscreen-to-edge findings at USB connector J1. These are warnings, not KiCad DRC errors.
-3. **ERC power-drive errors are resolved:** power-source flags are attached to the externally supplied nets on Boards A-D. Remaining ERC messages are symbol-library mismatch warnings; Board C's HLW8032 symbol also refers to an unavailable `custom` library.
-4. **Schematic parity and local library differences:** parity findings include no-connect pads and the four mechanical mounting holes on each PCB. Local symbol/footprint overrides differ from the installed KiCad libraries. Verify intended no-connects, pin mappings, and actual part footprints.
+Board B's ADS1015 U2 pad 3 now has a solid GND-zone connection. The Board B copper zone was refilled, and its canonical [Gerber ZIP](B_Power/B_Power_gerbers.zip) was regenerated. Board A-D schematics include power-source flags for externally supplied rails, which clears the ERC power-drive errors.
+
+The remaining silkscreen warnings are specific: Board B has a J1/F1 overlap, Board C has six findings at the optocoupler edges/slots, and Board D has two findings where USB connector J1 silkscreen meets the board edge. The reports also show embedded symbol/footprint library differences. These are warnings rather than DRC/ERC errors; review them against the final assembly and the exact purchased parts.
 
 KiCad now reports zero DRC errors, zero ERC errors, and no unconnected PCB pads. Warning-level library, silkscreen, and schematic-parity findings remain. These checks do not verify component authenticity, electrical ratings, manufacturing tolerances, mains isolation compliance, firmware behavior, or operation under load. No boards were fabricated or electrically tested as part of this review.
 
-## Bring-up status
+## Reproducing the CAD checks
 
-No bring-up has been performed. Resolve the review items above and prepare a staged, current-limited test plan before powering the boards. Mains testing requires suitable isolation/protection equipment and competent supervision.
+With KiCad CLI 9.0.4 installed, run these commands from the repository root for each board (`A_ATS`, `B_Power`, `C_Channel`, `D_Controller`):
+
+```powershell
+kicad-cli sch erc --severity-all --format report --output reports/A_ATS-erc.txt A_ATS/A_ATS.kicad_sch
+kicad-cli pcb drc --severity-all --schematic-parity --format report --output reports/A_ATS-drc.txt A_ATS/A_ATS.kicad_pcb
+```
+
+Replace `A_ATS` in the paths and report names for each of the other three boards.
+
+## License and test status
+
+No reuse license is provided in this repository. Rev 0.1 has not been fabricated, powered, or electrically tested. KiCad checks do not validate component ratings, temperature rise, isolation distances for a specific standard, enclosure design, or behavior under load. Treat this as a design portfolio, not a certified or production-ready controller. Any mains testing requires a reviewed test procedure, suitable isolation/protection equipment, and competent supervision.
